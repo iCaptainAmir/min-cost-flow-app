@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title> الگوریتم جریان شبکه </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+        body{font-family:'Vazirmatn',sans-serif;margin:0;min-height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;justify-content:center;align-items:center;padding:20px}
+        .container{width:100%;max-width:650px;padding:40px;background:rgba(255,255,255,0.15);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:20px;box-shadow:0 8px 32px 0 rgba(31,38,135,0.37);animation:fadeIn 0.8s ease-out}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+        h1{color:#fff;text-align:center;margin-bottom:30px;text-shadow:0 2px 4px rgba(0,0,0,0.2)}
+        label{display:block;margin-bottom:8px;font-weight:700;color:#f0f0f0}
+        input,textarea{width:100%;padding:12px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.3);border-radius:8px;box-sizing:border-box;font-size:1rem;font-family:'Vazirmatn',sans-serif;background:rgba(255,255,255,0.2);color:#fff;transition:all .3s ease}
+        input::placeholder{color:rgba(255,255,255,0.7)}
+        input:focus,textarea:focus{background:rgba(255,255,255,0.3);border-color:rgba(255,255,255,0.7);box-shadow:0 0 0 3px rgba(255,255,255,0.2);outline:none}
+        button{background:linear-gradient(135deg,#89f7fe 0%,#66a6ff 100%);color:#1d3557;border:none;padding:15px 20px;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;font-family:'Vazirmatn',sans-serif;transition:all .2s ease;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+        button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+        button:disabled{background:grey;cursor:not-allowed;transform:none;box-shadow:none}
+        #submit-btn { width: 100%; }
+        .edge-input-group{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+        .edge-input-group input{margin-bottom:0;text-align:center}
+        .remove-edge-btn,#add-edge-btn{border:none;border-radius:8px;cursor:pointer;font-weight:700;transition:all .2s ease}
+        .remove-edge-btn{background-color:rgba(231,76,60,0.5);color:#fff;padding:10px 15px;font-size:1rem}
+        .remove-edge-btn:hover{background-color:rgba(231,76,60,1)}
+        #add-edge-btn{width:100%;padding:12px;background-color:rgba(46,204,113,0.5);color:#fff;margin-bottom:20px}
+        #add-edge-btn:hover{background-color:rgba(46,204,113,1)}
+        #loader{display:none;width:50px;height:50px;border:5px solid #f3f3f3;border-top:5px solid #89f7fe;border-radius:50%;margin:20px auto;animation:spin 1s linear infinite}
+        @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+        #result-area{display:none;margin-top:30px;padding:25px;border-radius:12px;color:#fff;text-align:center;animation:fadeIn .5s}
+        .result-success{background:rgba(46,204,113,0.2);border:1px solid rgba(46,204,113,0.4)}
+        .result-error{background:rgba(231,76,60,0.2);border:1px solid rgba(231,76,60,0.4)}
+        #result-area h2{margin-top:0}
+        #graph-image{max-width:100%;border-radius:12px;margin-top:20px;border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+        #tutorial-area{display:none;margin-top:25px;border-top:1px solid rgba(255,255,255,0.3);padding-top:25px}
+        #tutorial-area h3{color:#fff;text-align:center;margin-bottom:20px}
+        #log-output{background:rgba(0,0,0,0.2);border-radius:8px;padding:15px;min-height:100px;max-height: 250px; overflow-y: auto; color:#f0f0f0;line-height:1.8;font-size:.95rem;margin-bottom:20px}
+        .tutorial-nav{display:flex;justify-content:space-between}
+        .nav-btn{background:rgba(255,255,255,0.8);color:#1d3557;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700;transition:all .3s}
+        .nav-btn:hover:not(:disabled){background:#fff;transform:translateY(-2px)}
+        .nav-btn:disabled{background:rgba(255,255,255,0.4);cursor:not-allowed;transform:none}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>آموزشگر الگوریتم جریان شبکه</h1>
+        <form id="mcf-form">
+            <label for="n">تعداد گره‌ها:</label>
+            <input type="number" id="n" name="n" placeholder="مثال: 4" required>
+            
+            <label for="s">گره مبدأ (شروع از 0):</label>
+            <input type="number" id="s" name="s" placeholder="مثال: 0" required>
+
+            <label for="t">گره مقصد (شروع از 0):</label>
+            <input type="number" id="t" name="t" placeholder="مثال: 3" required>
+
+            <label for="D">مقدار جریان مورد نیاز:</label>
+            <input type="number" id="D" name="D" placeholder="مثال: 20" required>
+
+            <label>اطلاعات یال‌ها:</label>
+            <div id="edge-list-container">
+                <div class="edge-input-group">
+                    <input type="number" name="from[]" placeholder="از گره" required>
+                    <input type="number" name="to[]" placeholder="به گره" required>
+                    <input type="number" name="capacity[]" placeholder="ظرفیت" required>
+                    <input type="number" name="cost[]" placeholder="هزینه" required>
+                    <button type="button" class="remove-edge-btn">✕</button>
+                </div>
+            </div>
+            <button type="button" id="add-edge-btn">+ افزودن یال جدید</button>
+            <button type="submit" id="submit-btn">اجرا و آموزش</button>
+        </form>
+        
+        <div id="loader"></div>
+
+        <div id="result-area">
+            <h2 id="result-text"></h2>
+            <img id="graph-image" src="" alt="نمایش گراف" style="display:none;">
+        </div>
+
+        <div id="tutorial-area">
+            <h3>آموزش گام به گام اجرای الگوریتم</h3>
+            <div id="log-output"></div>
+            <div class="tutorial-nav">
+                <button id="prev-step-btn" class="nav-btn">قبلی</button>
+                <button id="next-step-btn" class="nav-btn">بعدی</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('mcf-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const addEdgeBtn = document.getElementById('add-edge-btn');
+        const edgeListContainer = document.getElementById('edge-list-container');
+        const loader = document.getElementById('loader');
+        const resultArea = document.getElementById('result-area');
+        const resultText = document.getElementById('result-text');
+        const graphImage = document.getElementById('graph-image');
+        const tutorialArea = document.getElementById('tutorial-area');
+        const logOutput = document.getElementById('log-output');
+        const nextBtn = document.getElementById('next-step-btn');
+        const prevBtn = document.getElementById('prev-step-btn');
+
+        let fullLog = [];
+        let currentStep = -1;
+
+        function createNewEdgeRow() {
+            const div = document.createElement('div');
+            div.className = 'edge-input-group';
+            div.innerHTML = `
+                <input type="number" name="from[]" placeholder="از گره" required>
+                <input type="number" name="to[]" placeholder="به گره" required>
+                <input type="number" name="capacity[]" placeholder="ظرفیت" required>
+                <input type="number" name="cost[]" placeholder="هزینه" required>
+                <button type="button" class="remove-edge-btn">✕</button>
+            `;
+            edgeListContainer.appendChild(div);
+        }
+
+        addEdgeBtn.addEventListener('click', createNewEdgeRow);
+
+        edgeListContainer.addEventListener('click', function(event) {
+            if (event.target.classList.contains('remove-edge-btn')) {
+                if (edgeListContainer.children.length > 1) {
+                    event.target.closest('.edge-input-group').remove();
+                }
+            }
+        });
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'در حال پردازش...';
+            loader.style.display = 'block';
+            resultArea.style.display = 'none';
+            tutorialArea.style.display = 'none';
+            fullLog = [];
+            currentStep = -1;
+
+            const data = {
+                n: form.querySelector('#n').value,
+                s: form.querySelector('#s').value,
+                t: form.querySelector('#t').value,
+                D: form.querySelector('#D').value,
+                edges: []
+            };
+            
+            const edgeGroups = edgeListContainer.querySelectorAll('.edge-input-group');
+            edgeGroups.forEach(group => {
+                data.edges.push({
+                    from: group.querySelector('input[name="from[]"]').value,
+                    to: group.querySelector('input[name="to[]"]').value,
+                    capacity: group.querySelector('input[name="capacity[]"]').value,
+                    cost: group.querySelector('input[name="cost[]"]').value,
+                });
+            });
+
+            try {
+                const response = await fetch('/api/calculate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                
+                resultArea.style.display = 'block';
+                if (result.success) {
+                    resultArea.className = 'result-success';
+                    resultText.innerText = `✅ هزینه کل: ${result.cost}`;
+                    graphImage.src = result.imageUrl;
+                    graphImage.style.display = 'block';
+                } else {
+                    resultArea.className = 'result-error';
+                    resultText.innerText = `❌ خطا: ${result.error}`;
+                    graphImage.style.display = 'none';
+                }
+
+                if (result.log && result.log.length > 0) {
+                    fullLog = result.log;
+                    currentStep = 0;
+                    tutorialArea.style.display = 'block';
+                    displayCurrentStep();
+                }
+
+            } catch (error) {
+                resultArea.style.display = 'block';
+                resultArea.className = 'result-error';
+                resultText.innerText = 'خطایی در ارتباط با سرور رخ داد.';
+                console.error('Error:', error);
+            } finally {
+                loader.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'اجرا و آموزش';
+            }
+        });
+
+        function displayCurrentStep() {
+            if (currentStep < 0) return;
+            logOutput.innerHTML = fullLog.slice(0, currentStep + 1).map(line => `<div>${line}</div>`).join('');
+            logOutput.scrollTop = logOutput.scrollHeight;
+            prevBtn.disabled = (currentStep === 0);
+            nextBtn.disabled = (currentStep === fullLog.length - 1);
+        }
+        nextBtn.addEventListener('click', () => { if (currentStep < fullLog.length - 1) { currentStep++; displayCurrentStep(); } });
+        prevBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; displayCurrentStep(); } });
+    </script>
+</body>
+</html>
