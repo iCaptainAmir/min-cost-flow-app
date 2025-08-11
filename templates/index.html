@@ -2,287 +2,210 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>داشبورد آموزشی شاخص تورسکی</title>
+    <title> الگوریتم جریان شبکه </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --main-bg: linear-gradient(135deg, #2980b9 0%, #6dd5fa 100%); --container-bg: rgba(255, 255, 255, 0.1); --text-color: #f0f0f0; --border-color: rgba(255, 255, 255, 0.2); --accent-color: #89f7fe; --set-a-color: #3498db; --set-b-color: #9b59b6; --intersection-color: #2ecc71; }
-        * { box-sizing: border-box; }
-        body { font-family: 'Vazirmatn', sans-serif; margin: 0; min-height: 100vh; background: var(--main-bg); color: var(--text-color); }
-        .dashboard { display: grid; grid-template-columns: 320px 1fr 320px; gap: 25px; padding: 25px; height: 100vh; }
-        .panel { background: var(--container-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px; overflow: hidden; }
-        /* ستون‌ها */
-        .input-panel { display: flex; flex-direction: column; }
-        .visual-panel { display: flex; flex-direction: column; justify-content: space-around; align-items: center; }
-        .tutorial-panel { display: flex; flex-direction: column; }
-        /* استایل‌های عمومی */
-        h2 { text-align: center; margin-top: 0; text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-        label { margin-bottom: 5px; font-weight: 700; font-size: 0.9rem; }
-        input { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: rgba(0,0,0,0.2); color: var(--text-color); font-size: 1rem; }
-        button { background: var(--accent-color); color: #1d3557; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all .2s ease; }
-        button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        button:disabled { background: grey; cursor: not-allowed; }
-        /* بخش نمایش بصری */
-        .set-container { width: 100%; min-height: 100px; border: 2px dashed var(--border-color); border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 15px; }
-        .set-container h4 { margin: 0 0 10px 0; }
-        .item-pill { display: inline-block; padding: 5px 12px; margin: 4px; border-radius: 15px; font-size: 0.9rem; transition: all 0.5s ease-in-out; }
-        .set-a-item { background: var(--set-a-color); }
-        .set-b-item { background: var(--set-b-color); }
-        .intersection-item { background: var(--intersection-color); }
-        /* بخش فرمول */
-        #formula-display { text-align: center; font-size: 1.5rem; letter-spacing: 2px; padding: 20px; min-height: 70px; }
-        .formula-placeholder { display: inline-block; min-width: 30px; text-align: center; color: var(--accent-color); font-weight: bold; }
-        /* بخش آموزش */
-        #log-output { flex-grow: 1; background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; line-height: 1.8; overflow-y: auto; }
-        #log-output div { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
-        .tutorial-nav { display: flex; justify-content: space-between; margin-top: 15px; }
-        /* ================= Style for Back to Main Site Button ================= */
-        #back-to-main-site-btn {
-            position: fixed; /* شناور و ثابت ماندن دکمه */
-            top: 20px;
-            left: 20px;
-            z-index: 1000; /* اطمینان از اینکه روی همه عناصر باشد */
-            
-            background-color: rgba(255, 255, 255, 0.9);
-            color: #1a1a2e; /* رنگ متن تیره برای خوانایی */
-            
-            display: flex;
-            align-items: center;
-            padding: 8px 15px;
-            border-radius: 30px;
-            
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        #back-to-main-site-btn svg {
-            margin-left: 8px; /* فاصله آیکون از متن */
-        }
-
-        #back-to-main-site-btn:hover {
-            transform: translateY(-2px); /* کمی بالا رفتن هنگام هاور */
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-            background-color: white;
-        }
-        /* =================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+        body{font-family:'Vazirmatn',sans-serif;margin:0;min-height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;justify-content:center;align-items:center;padding:20px}
+        .container{width:100%;max-width:650px;padding:40px;background:rgba(255,255,255,0.15);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:20px;box-shadow:0 8px 32px 0 rgba(31,38,135,0.37);animation:fadeIn 0.8s ease-out}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+        h1{color:#fff;text-align:center;margin-bottom:30px;text-shadow:0 2px 4px rgba(0,0,0,0.2)}
+        label{display:block;margin-bottom:8px;font-weight:700;color:#f0f0f0}
+        input,textarea{width:100%;padding:12px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.3);border-radius:8px;box-sizing:border-box;font-size:1rem;font-family:'Vazirmatn',sans-serif;background:rgba(255,255,255,0.2);color:#fff;transition:all .3s ease}
+        input::placeholder{color:rgba(255,255,255,0.7)}
+        input:focus,textarea:focus{background:rgba(255,255,255,0.3);border-color:rgba(255,255,255,0.7);box-shadow:0 0 0 3px rgba(255,255,255,0.2);outline:none}
+        button{background:linear-gradient(135deg,#89f7fe 0%,#66a6ff 100%);color:#1d3557;border:none;padding:15px 20px;border-radius:8px;cursor:pointer;font-size:1.1rem;font-weight:700;font-family:'Vazirmatn',sans-serif;transition:all .2s ease;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+        button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+        button:disabled{background:grey;cursor:not-allowed;transform:none;box-shadow:none}
+        #submit-btn { width: 100%; }
+        .edge-input-group{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+        .edge-input-group input{margin-bottom:0;text-align:center}
+        .remove-edge-btn,#add-edge-btn{border:none;border-radius:8px;cursor:pointer;font-weight:700;transition:all .2s ease}
+        .remove-edge-btn{background-color:rgba(231,76,60,0.5);color:#fff;padding:10px 15px;font-size:1rem}
+        .remove-edge-btn:hover{background-color:rgba(231,76,60,1)}
+        #add-edge-btn{width:100%;padding:12px;background-color:rgba(46,204,113,0.5);color:#fff;margin-bottom:20px}
+        #add-edge-btn:hover{background-color:rgba(46,204,113,1)}
+        #loader{display:none;width:50px;height:50px;border:5px solid #f3f3f3;border-top:5px solid #89f7fe;border-radius:50%;margin:20px auto;animation:spin 1s linear infinite}
+        @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+        #result-area{display:none;margin-top:30px;padding:25px;border-radius:12px;color:#fff;text-align:center;animation:fadeIn .5s}
+        .result-success{background:rgba(46,204,113,0.2);border:1px solid rgba(46,204,113,0.4)}
+        .result-error{background:rgba(231,76,60,0.2);border:1px solid rgba(231,76,60,0.4)}
+        #result-area h2{margin-top:0}
+        #graph-image{max-width:100%;border-radius:12px;margin-top:20px;border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+        #tutorial-area{display:none;margin-top:25px;border-top:1px solid rgba(255,255,255,0.3);padding-top:25px}
+        #tutorial-area h3{color:#fff;text-align:center;margin-bottom:20px}
+        #log-output{background:rgba(0,0,0,0.2);border-radius:8px;padding:15px;min-height:100px;max-height: 250px; overflow-y: auto; color:#f0f0f0;line-height:1.8;font-size:.95rem;margin-bottom:20px}
+        .tutorial-nav{display:flex;justify-content:space-between}
+        .nav-btn{background:rgba(255,255,255,0.8);color:#1d3557;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700;transition:all .3s}
+        .nav-btn:hover:not(:disabled){background:#fff;transform:translateY(-2px)}
+        .nav-btn:disabled{background:rgba(255,255,255,0.4);cursor:not-allowed;transform:none}
     </style>
 </head>
 <body>
-    <a href="https://algorithm.yawar.ir/developer/shoaibi" id="back-to-main-site-btn" title="بازگشت به سایت اصلی">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/>
-    </svg>
-    <span>بازگشت</span>
-</a>
-    <div class="dashboard">
-        <div class="input-panel panel">
-            <h2>ورودی‌ها</h2>
-            <form id="tversky-form">
-                <label for="setA">مجموعه A (با کاما جدا کنید)</label>
-                <input type="text" id="setA" value="a, b, c, d" required>
-                <br><br>
-                <label for="setB">مجموعه B (با کاما جدا کنید)</label>
-                <input type="text" id="setB" value="c, d, e, f" required>
-                <br><br>
-                <div style="display:flex; gap:20px;">
-                    <div style="flex:1;">
-                        <label for="alpha">آلفا (α)</label>
-                        <input type="number" step="0.1" id="alpha" value="1.0">
-                    </div>
-                    <div style="flex:1;">
-                        <label for="beta">بتا (β)</label>
-                        <input type="number" step="0.1" id="beta" value="1.0">
-                    </div>
+    <div class="container">
+        <h1>آموزشگر الگوریتم جریان شبکه</h1>
+        <form id="mcf-form">
+            <label for="n">تعداد گره‌ها:</label>
+            <input type="number" id="n" name="n" placeholder="مثال: 4" required>
+            
+            <label for="s">گره مبدأ (شروع از 0):</label>
+            <input type="number" id="s" name="s" placeholder="مثال: 0" required>
+
+            <label for="t">گره مقصد (شروع از 0):</label>
+            <input type="number" id="t" name="t" placeholder="مثال: 3" required>
+
+            <label for="D">مقدار جریان مورد نیاز:</label>
+            <input type="number" id="D" name="D" placeholder="مثال: 20" required>
+
+            <label>اطلاعات یال‌ها:</label>
+            <div id="edge-list-container">
+                <div class="edge-input-group">
+                    <input type="number" name="from[]" placeholder="از گره" required>
+                    <input type="number" name="to[]" placeholder="به گره" required>
+                    <input type="number" name="capacity[]" placeholder="ظرفیت" required>
+                    <input type="number" name="cost[]" placeholder="هزینه" required>
+                    <button type="button" class="remove-edge-btn">✕</button>
                 </div>
-                <br><br>
-                <button type="submit" id="submit-btn">شروع آموزش</button>
-            </form>
-        </div>
-
-        <div class="visual-panel panel">
-            <div id="visual-workspace" style="width:100%; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
-                <div class="set-container" id="set-a-container"><h4>مجموعه A</h4><div id="set-a-pills"></div></div>
-                <div class="set-container" id="intersection-container" style="border-style: solid;"><h4>اشتراک (A ∩ B)</h4><div id="intersection-pills"></div></div>
-                <div class="set-container" id="set-b-container"><h4>مجموعه B</h4><div id="set-b-pills"></div></div>
             </div>
-            <div id="formula-display"></div>
-            <div id="final-result-display" style="text-align:center; min-height: 50px;"></div>
+            <button type="button" id="add-edge-btn">+ افزودن یال جدید</button>
+            <button type="submit" id="submit-btn">اجرا و آموزش</button>
+        </form>
+        
+        <div id="loader"></div>
+
+        <div id="result-area">
+            <h2 id="result-text"></h2>
+            <img id="graph-image" src="" alt="نمایش گراف" style="display:none;">
         </div>
 
-        <div class="tutorial-panel panel">
-            <h2>راهنمای گام به گام</h2>
+        <div id="tutorial-area">
+            <h3>آموزش گام به گام اجرای الگوریتم</h3>
             <div id="log-output"></div>
             <div class="tutorial-nav">
-                <button id="prev-step-btn" class="nav-btn" disabled>قبلی</button>
-                <button id="next-step-btn" class="nav-btn" disabled>بعدی</button>
+                <button id="prev-step-btn" class="nav-btn">قبلی</button>
+                <button id="next-step-btn" class="nav-btn">بعدی</button>
             </div>
         </div>
     </div>
 
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // --- ارجاع به تمام عناصر ---
-        const form = document.getElementById('tversky-form');
+        const form = document.getElementById('mcf-form');
         const submitBtn = document.getElementById('submit-btn');
-        const setAPills = document.getElementById('set-a-pills');
-        const setBPills = document.getElementById('set-b-pills');
-        const intersectionPills = document.getElementById('intersection-pills');
-        const formulaDisplay = document.getElementById('formula-display');
-        const finalResultDisplay = document.getElementById('final-result-display');
+        const addEdgeBtn = document.getElementById('add-edge-btn');
+        const edgeListContainer = document.getElementById('edge-list-container');
+        const loader = document.getElementById('loader');
+        const resultArea = document.getElementById('result-area');
+        const resultText = document.getElementById('result-text');
+        const graphImage = document.getElementById('graph-image');
+        const tutorialArea = document.getElementById('tutorial-area');
         const logOutput = document.getElementById('log-output');
         const nextBtn = document.getElementById('next-step-btn');
         const prevBtn = document.getElementById('prev-step-btn');
 
-        let log = [];
+        let fullLog = [];
         let currentStep = -1;
-        let elements = {}; // برای نگهداری ارجاع به کارت‌ها
 
-        // --- پاک کردن محیط کار ---
-        function resetWorkspace() {
-            setAPills.innerHTML = '';
-            setBPills.innerHTML = '';
-            intersectionPills.innerHTML = '';
-            formulaDisplay.innerHTML = '';
-            finalResultDisplay.innerHTML = '';
-            logOutput.innerHTML = '';
-            elements = {};
-            currentStep = -1;
-            log = [];
-            nextBtn.disabled = true;
-            prevBtn.disabled = true;
+        function createNewEdgeRow() {
+            const div = document.createElement('div');
+            div.className = 'edge-input-group';
+            div.innerHTML = `
+                <input type="number" name="from[]" placeholder="از گره" required>
+                <input type="number" name="to[]" placeholder="به گره" required>
+                <input type="number" name="capacity[]" placeholder="ظرفیت" required>
+                <input type="number" name="cost[]" placeholder="هزینه" required>
+                <button type="button" class="remove-edge-btn">✕</button>
+            `;
+            edgeListContainer.appendChild(div);
         }
 
-        // --- تابع اصلی پردازش مراحل ---
-        function renderStep(step) {
-            const logEntry = document.createElement('div');
-            logEntry.innerHTML = step.text;
-            logOutput.appendChild(logEntry);
-            logOutput.scrollTop = logOutput.scrollHeight;
+        addEdgeBtn.addEventListener('click', createNewEdgeRow);
 
-            switch (step.type) {
-                case 'show_sets':
-                    step.setA.forEach(item => {
-                        const pill = document.createElement('span');
-                        pill.className = 'item-pill set-a-item';
-                        pill.textContent = item;
-                        pill.id = `pill-a-${item}`;
-                        setAPills.appendChild(pill);
-                        elements[pill.id] = pill;
-                    });
-                    step.setB.forEach(item => {
-                        const pill = document.createElement('span');
-                        pill.className = 'item-pill set-b-item';
-                        pill.textContent = item;
-                        pill.id = `pill-b-${item}`;
-                        setBPills.appendChild(pill);
-                        elements[pill.id] = pill;
-                    });
-                    break;
-                
-                case 'animate_intersection':
-                    step.elements.forEach(item => {
-                        const pillA = elements[`pill-a-${item}`];
-                        const pillB = elements[`pill-b-${item}`];
-                        if (pillA) pillA.style.opacity = '0.2';
-                        if (pillB) pillB.style.opacity = '0.2';
-
-                        const newPill = document.createElement('span');
-                        newPill.className = 'item-pill intersection-item';
-                        newPill.textContent = item;
-                        intersectionPills.appendChild(newPill);
-                    });
-                    break;
-
-                case 'show_formula':
-                    formulaDisplay.innerHTML = `
-                        T = <frac>
-                                <div class="formula-placeholder" id="f_int">|A∩B|</div>
-                                <hr>
-                                <div class="formula-placeholder" id="f_int2">|A∩B|</div> + 
-                                <span class="formula-placeholder" id="f_alpha">α</span> × 
-                                <div class="formula-placeholder" id="f_a-b">|A-B|</div> + 
-                                <span class="formula-placeholder" id="f_beta">β</span> × 
-                                <div class="formula-placeholder" id="f_b-a">|B-A|</div>
-                            </frac>`;
-                    break;
-                
-                case 'substitute_values':
-                    document.getElementById('f_alpha').textContent = form.alpha.value;
-                    document.getElementById('f_beta').textContent = form.beta.value;
-                    break;
-
-                case 'calculation':
-                    let target;
-                    if(step.variable === 'intersection') target = document.getElementById('f_int');
-                    if(step.variable === 'intersection') document.getElementById('f_int2').textContent = step.value; // for denominator
-                    if(step.variable === 'only_A') target = document.getElementById('f_a-b');
-                    if(step.variable === 'only_B') target = document.getElementById('f_b-a');
-                    if(target) target.textContent = step.value;
-                    break;
-                
-                case 'final_result':
-                    finalResultDisplay.innerHTML = `<h2>نتیجه نهایی: <span style="color:var(--accent-color)">${step.value}</span></h2>`;
-                    break;
-                
-                case 'show_venn':
-                    finalResultDisplay.innerHTML += `<img id="venn-diagram" src="" style="width:100%; max-width:300px; margin-top:15px; border-radius:10px; opacity:0; transition: opacity 1s;">`;
-                    break;
-            }
-        }
-        
-        // --- رویدادها ---
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            resetWorkspace();
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'در حال تحلیل...';
-            
-            const data = { setA: form.setA.value, setB: form.setB.value, alpha: form.alpha.value, beta: form.beta.value };
-            
-            const response = await fetch('/api/calculate_tversky', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
-            const result = await response.json();
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'شروع آموزش';
-
-            if(result.success) {
-                log = result.log;
-                nextBtn.disabled = false;
-                document.getElementById('venn-diagram-url').src = result.imageUrl; // مخفیانه ذخیره می‌کنیم
-            } else {
-                logOutput.innerHTML = `<div>خطا: ${result.error}</div>`;
-            }
-        });
-        
-        nextBtn.addEventListener('click', () => {
-            if (currentStep < log.length - 1) {
-                currentStep++;
-                renderStep(log[currentStep]);
-                prevBtn.disabled = false;
-            }
-            if (currentStep === log.length - 1) {
-                nextBtn.disabled = true;
-                const img = document.getElementById('venn-diagram');
-                if(img) {
-                    img.src = document.getElementById('venn-diagram-url').src;
-                    setTimeout(() => img.style.opacity = '1', 100);
+        edgeListContainer.addEventListener('click', function(event) {
+            if (event.target.classList.contains('remove-edge-btn')) {
+                if (edgeListContainer.children.length > 1) {
+                    event.target.closest('.edge-input-group').remove();
                 }
             }
         });
 
-        // دکمه قبلی برای سادگی در این نسخه پیاده‌سازی نشده است.
-        // پیاده‌سازی آن نیازمند ذخیره وضعیت هر مرحله و برگرداندن انیمیشن‌هاست که پیچیدگی را بسیار بالا می‌برد.
-        prevBtn.style.display = 'none'; // مخفی کردن دکمه قبلی
-    });
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'در حال پردازش...';
+            loader.style.display = 'block';
+            resultArea.style.display = 'none';
+            tutorialArea.style.display = 'none';
+            fullLog = [];
+            currentStep = -1;
+
+            const data = {
+                n: form.querySelector('#n').value,
+                s: form.querySelector('#s').value,
+                t: form.querySelector('#t').value,
+                D: form.querySelector('#D').value,
+                edges: []
+            };
+            
+            const edgeGroups = edgeListContainer.querySelectorAll('.edge-input-group');
+            edgeGroups.forEach(group => {
+                data.edges.push({
+                    from: group.querySelector('input[name="from[]"]').value,
+                    to: group.querySelector('input[name="to[]"]').value,
+                    capacity: group.querySelector('input[name="capacity[]"]').value,
+                    cost: group.querySelector('input[name="cost[]"]').value,
+                });
+            });
+
+            try {
+                const response = await fetch('/api/calculate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                
+                resultArea.style.display = 'block';
+                if (result.success) {
+                    resultArea.className = 'result-success';
+                    resultText.innerText = `✅ هزینه کل: ${result.cost}`;
+                    graphImage.src = result.imageUrl;
+                    graphImage.style.display = 'block';
+                } else {
+                    resultArea.className = 'result-error';
+                    resultText.innerText = `❌ خطا: ${result.error}`;
+                    graphImage.style.display = 'none';
+                }
+
+                if (result.log && result.log.length > 0) {
+                    fullLog = result.log;
+                    currentStep = 0;
+                    tutorialArea.style.display = 'block';
+                    displayCurrentStep();
+                }
+
+            } catch (error) {
+                resultArea.style.display = 'block';
+                resultArea.className = 'result-error';
+                resultText.innerText = 'خطایی در ارتباط با سرور رخ داد.';
+                console.error('Error:', error);
+            } finally {
+                loader.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'اجرا و آموزش';
+            }
+        });
+
+        function displayCurrentStep() {
+            if (currentStep < 0) return;
+            logOutput.innerHTML = fullLog.slice(0, currentStep + 1).map(line => `<div>${line}</div>`).join('');
+            logOutput.scrollTop = logOutput.scrollHeight;
+            prevBtn.disabled = (currentStep === 0);
+            nextBtn.disabled = (currentStep === fullLog.length - 1);
+        }
+        nextBtn.addEventListener('click', () => { if (currentStep < fullLog.length - 1) { currentStep++; displayCurrentStep(); } });
+        prevBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; displayCurrentStep(); } });
     </script>
-    <img id="venn-diagram-url" src="" style="display:none;">
 </body>
 </html>
